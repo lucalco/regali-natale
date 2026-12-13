@@ -124,10 +124,22 @@
     .summary{grid-template-columns:1fr}
     .stat{padding:17px 18px}
     .panel-head,.gift-section{padding:17px}
-    th,td{padding:13px 14px}
     .header-actions{width:100%}
     .header-actions button{flex:1}
     .add-person-grid{grid-template-columns:48px 1fr 78px}
+    .table-wrap{overflow:visible;padding:12px}
+    table{min-width:0;display:block}
+    thead{display:none}
+    tbody{display:flex;flex-direction:column;gap:12px}
+    tbody tr{display:block;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:14px}
+    tbody td{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 2px;border:0}
+    tbody td::before{content:attr(data-label);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+    tbody td:first-child{padding-top:0;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+    tbody td:first-child::before{display:none}
+    tbody td:last-child{padding-bottom:0;padding-top:12px;margin-top:4px;border-top:1px solid var(--line);justify-content:flex-end}
+    tbody td:last-child::before{display:none}
+    .progress{width:120px;margin-top:0}
+    .budget-input{width:120px}
   }
 </style>
 </head>
@@ -285,13 +297,13 @@ function render(){
     const exact = spent === budget && budget > 0;
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><div class="person"><div class="avatar">${person.emoji||'🎁'}</div><span>${escapeHtml(person.name)}</span></div></td>
-      <td><input class="budget-input" type="number" min="0" step="5" value="${budget}"
+      <td data-label="Persona"><div class="person"><div class="avatar">${person.emoji||'🎁'}</div><span>${escapeHtml(person.name)}</span></div></td>
+      <td data-label="Budget max"><input class="budget-input" type="number" min="0" step="5" value="${budget}"
         onchange="updateBudget('${person.id}', this.value)" aria-label="Budget per ${escapeHtml(person.name)}"></td>
-      <td><span class="money">${euro(spent)}</span></td>
-      <td><span class="remaining ${over?'over':exact?'zero':'ok'}">${over?'− '+euro(Math.abs(diff)):euro(diff)}</span></td>
-      <td><div class="progress"><span class="${over?'over':''}" style="width:${pct}%"></span></div></td>
-      <td><button class="add-btn" onclick="openGiftModal('${person.id}')" title="Aggiungi regalo per ${escapeHtml(person.name)}">＋</button></td>`;
+      <td data-label="Speso"><span class="money">${euro(spent)}</span></td>
+      <td data-label="Manca / Superato"><span class="remaining ${over?'over':exact?'zero':'ok'}">${over?'− '+euro(Math.abs(diff)):euro(diff)}</span></td>
+      <td data-label="Stato"><div class="progress"><span class="${over?'over':''}" style="width:${pct}%"></span></div></td>
+      <td class="action-cell"><button class="add-btn" onclick="openGiftModal('${person.id}')" title="Aggiungi regalo per ${escapeHtml(person.name)}">＋</button></td>`;
     tbody.appendChild(tr);
   });
 
