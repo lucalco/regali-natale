@@ -6,119 +6,75 @@
 <title>Christmas Gift Planner</title>
 <style>
   :root{
-    --bg:#0f1b17;
-    --bg-soft:#14241f;
-    --card:#1a2e27;
-    --card-2:#20382f;
-    --line:rgba(255,255,255,.08);
-    --text:#f4f7f5;
-    --muted:#9cb3aa;
-    --red:#e05b5b;
-    --red-soft:rgba(224,91,91,.14);
-    --green:#57c785;
-    --green-soft:rgba(87,199,133,.13);
-    --gold:#e8c36a;
-    --gold-soft:rgba(232,195,106,.12);
+    --bg:#0f1b17;--bg-soft:#14241f;--card:#1a2e27;--card-2:#20382f;
+    --line:rgba(255,255,255,.08);--text:#f4f7f5;--muted:#9cb3aa;
+    --red:#e05b5b;--red-soft:rgba(224,91,91,.14);
+    --green:#57c785;--gold:#e8c36a;--gold-soft:rgba(232,195,106,.12);
     --shadow:0 18px 50px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
-    background:
-      radial-gradient(900px 500px at 10% -10%, rgba(232,195,106,.10), transparent 60%),
-      radial-gradient(700px 450px at 100% 0%, rgba(87,199,133,.09), transparent 55%),
-      var(--bg);
-    color:var(--text);
-    min-height:100vh;
-    padding:32px 20px 64px;
+    background:radial-gradient(900px 500px at 10% -10%,rgba(232,195,106,.10),transparent 60%),
+      radial-gradient(700px 450px at 100% 0%,rgba(87,199,133,.09),transparent 55%),var(--bg);
+    color:var(--text);min-height:100vh;padding:32px 20px 64px;
   }
   .wrap{max-width:1180px;margin:0 auto}
   header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px;flex-wrap:wrap}
   .brand{display:flex;gap:16px;align-items:center}
-  .brand-icon{
-    width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;
+  .brand-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;
     background:linear-gradient(145deg,#24473a,#19352b);border:1px solid rgba(232,195,106,.25);
-    box-shadow:0 10px 30px rgba(0,0,0,.3)
-  }
+    box-shadow:0 10px 30px rgba(0,0,0,.3)}
   h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.5px;line-height:1.1}
   .subtitle{color:var(--muted);font-size:14px;margin-top:6px}
   .header-actions{display:flex;gap:10px;flex-wrap:wrap}
-  button{
-    font:inherit;cursor:pointer;border:0;border-radius:12px;transition:.18s ease;
-    display:inline-flex;align-items:center;justify-content:center;gap:8px
-  }
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px;transition:.18s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px}
   button:active{transform:scale(.97)}
-  .btn-primary{
-    background:linear-gradient(145deg,#e8c36a,#d4a947);color:#241b06;font-weight:800;
-    padding:12px 18px;box-shadow:0 8px 22px rgba(232,195,106,.24)
-  }
+  .btn-primary{background:linear-gradient(145deg,#e8c36a,#d4a947);color:#241b06;font-weight:800;
+    padding:12px 18px;box-shadow:0 8px 22px rgba(232,195,106,.24)}
   .btn-primary:hover{filter:brightness(1.07)}
-  .btn-ghost{
-    background:var(--card);color:var(--text);border:1px solid var(--line);padding:12px 16px
-  }
+  .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--line);padding:12px 16px}
   .btn-ghost:hover{background:var(--card-2)}
-  .btn-danger{background:var(--red-soft);color:#ff9d9d;border:1px solid rgba(224,91,91,.2);padding:10px 14px}
-  .summary{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px
-  }
-  .stat{
-    background:linear-gradient(160deg,var(--card),var(--bg-soft));
-    border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)
-  }
+  .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .stat{background:linear-gradient(160deg,var(--card),var(--bg-soft));border:1px solid var(--line);
+    border-radius:18px;padding:20px 22px;box-shadow:var(--shadow)}
   .stat-label{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
   .stat-value{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:8px;letter-spacing:-.5px}
-  .stat-value.green{color:var(--green)}
-  .stat-value.red{color:var(--red)}
-  .stat-value.gold{color:var(--gold)}
+  .stat-value.green{color:var(--green)}.stat-value.red{color:var(--red)}.stat-value.gold{color:var(--gold)}
   .stat-hint{font-size:13px;color:var(--muted);margin-top:4px}
-  .panel{
-    background:linear-gradient(165deg,rgba(26,46,39,.98),rgba(20,36,31,.98));
-    border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)
-  }
-  .panel-head{
-    padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;
-    border-bottom:1px solid var(--line);flex-wrap:wrap
-  }
+  .panel{background:linear-gradient(165deg,rgba(26,46,39,.98),rgba(20,36,31,.98));
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .panel-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    border-bottom:1px solid var(--line);flex-wrap:wrap}
   .panel-head h2{font-size:18px;letter-spacing:-.2px}
   .panel-head p{color:var(--muted);font-size:13px;margin-top:4px}
   .table-wrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;min-width:780px}
-  th{
-    text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
-    padding:14px 18px;background:rgba(255,255,255,.035);font-weight:700;white-space:nowrap
-  }
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+    padding:14px 18px;background:rgba(255,255,255,.035);font-weight:700;white-space:nowrap}
   td{padding:16px 18px;border-top:1px solid var(--line);vertical-align:middle}
   tr:hover td{background:rgba(255,255,255,.02)}
   .person{display:flex;align-items:center;gap:12px;font-weight:700}
-  .avatar{
-    width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;
-    background:var(--card-2);border:1px solid var(--line);flex:none
-  }
-  .budget-input{
-    width:105px;background:#10201b;border:1px solid var(--line);color:var(--text);
-    border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;outline:none
-  }
+  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+    background:var(--card-2);border:1px solid var(--line);flex:none}
+  .budget-input{width:105px;background:#10201b;border:1px solid var(--line);color:var(--text);
+    border-radius:10px;padding:9px 12px;font:inherit;font-weight:700;outline:none}
   .budget-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,195,106,.12)}
   .money{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .remaining{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .remaining.ok{color:var(--green)}
-  .remaining.over{color:var(--red)}
-  .remaining.zero{color:var(--muted)}
+  .remaining.ok{color:var(--green)}.remaining.over{color:var(--red)}.remaining.zero{color:var(--muted)}
   .progress{height:7px;background:rgba(255,255,255,.07);border-radius:99px;overflow:hidden;margin-top:9px;width:120px}
   .progress > span{display:block;height:100%;border-radius:99px;background:var(--green);transition:width .3s}
   .progress > span.over{background:var(--red)}
-  .add-btn{
-    width:38px;height:38px;border-radius:12px;background:var(--gold-soft);color:var(--gold);
-    border:1px solid rgba(232,195,106,.25);font-size:23px;font-weight:400;line-height:1
-  }
+  .add-btn{width:38px;height:38px;border-radius:12px;background:var(--gold-soft);color:var(--gold);
+    border:1px solid rgba(232,195,106,.25);font-size:23px;font-weight:400;line-height:1}
   .add-btn:hover{background:rgba(232,195,106,.2)}
   .gift-section{padding:22px;border-top:1px solid var(--line)}
   .gift-section h3{font-size:15px;margin-bottom:14px}
   .gift-list{display:flex;flex-direction:column;gap:9px}
-  .gift{
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:12px 15px
-  }
+  .gift{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:12px 15px}
   .gift-left{display:flex;align-items:center;gap:12px;min-width:0}
   .gift-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
   .gift-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -128,45 +84,50 @@
   .del-btn{background:transparent;color:var(--muted);font-size:18px;padding:4px 7px;border-radius:8px}
   .del-btn:hover{color:var(--red);background:var(--red-soft)}
   .empty{color:var(--muted);font-size:14px;text-align:center;padding:26px;border:1px dashed var(--line);border-radius:14px}
-  .modal{
-    position:fixed;inset:0;background:rgba(4,10,8,.72);backdrop-filter:blur(6px);
-    display:none;align-items:center;justify-content:center;padding:20px;z-index:50
-  }
+  .modal{position:fixed;inset:0;background:rgba(4,10,8,.72);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
   .modal.open{display:flex;animation:fade .18s ease}
   @keyframes fade{from{opacity:0}to{opacity:1}}
-  .modal-card{
-    width:100%;max-width:460px;background:linear-gradient(165deg,#1d342b,#14251f);
+  .modal-card{width:100%;max-width:460px;background:linear-gradient(165deg,#1d342b,#14251f);
     border:1px solid rgba(232,195,106,.22);border-radius:22px;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);
-    animation:pop .2s ease
-  }
+    animation:pop .2s ease;max-height:90vh;overflow-y:auto}
   @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}to{transform:none;opacity:1}}
   .modal-card h2{font-size:21px;margin-bottom:4px}
   .modal-card .muted{color:var(--muted);font-size:13px;margin-bottom:22px}
   .field{margin-bottom:15px}
   label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:7px}
-  input,select{
-    width:100%;background:#10201b;border:1px solid var(--line);color:var(--text);
-    border-radius:11px;padding:12px 13px;font:inherit;outline:none
-  }
+  input,select{width:100%;background:#10201b;border:1px solid var(--line);color:var(--text);
+    border-radius:11px;padding:12px 13px;font:inherit;outline:none}
   input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,195,106,.12)}
   .modal-actions{display:flex;gap:10px;margin-top:22px}
   .modal-actions button{flex:1;padding:13px}
-  .toast{
-    position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  .manage-list{display:flex;flex-direction:column;gap:9px;margin-bottom:18px;max-height:300px;overflow-y:auto;padding-right:3px}
+  .manage-row{display:grid;grid-template-columns:48px 1fr 38px;gap:9px;align-items:center;
+    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .manage-row .emoji-input{text-align:center;padding:8px 4px;font-size:18px}
+  .manage-row .name-input{padding:8px 10px;font-weight:700}
+  .manage-row .del-btn{font-size:16px}
+  .add-person{border-top:1px solid var(--line);padding-top:18px;margin-top:4px}
+  .add-person h3{font-size:14px;margin-bottom:12px}
+  .add-person-grid{display:grid;grid-template-columns:52px 1fr 90px;gap:8px}
+  .add-person-grid input{padding:10px}
+  .add-person-grid .emoji-input{text-align:center;font-size:17px}
+  .inline-add{margin-top:10px;width:100%;padding:11px;background:var(--gold-soft);color:var(--gold);
+    border:1px solid rgba(232,195,106,.2);border-radius:10px;font-weight:700}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;
     background:var(--gold);color:#241b06;font-weight:800;padding:12px 20px;border-radius:12px;
-    transition:.25s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.35)
-  }
+    transition:.25s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
   @media(max-width:760px){
     body{padding:22px 14px 50px}
     .summary{grid-template-columns:1fr}
     .stat{padding:17px 18px}
-    .panel-head{padding:17px}
-    .gift-section{padding:17px}
+    .panel-head,.gift-section{padding:17px}
     th,td{padding:13px 14px}
     .header-actions{width:100%}
     .header-actions button{flex:1}
+    .add-person-grid{grid-template-columns:48px 1fr 78px}
   }
 </style>
 </head>
@@ -181,7 +142,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-ghost" onclick="resetAll()">↺ Ripristina</button>
+      <button class="btn-ghost" onclick="openManage()">👥 Gestisci persone</button>
       <button class="btn-primary" onclick="openGiftModal()">＋ Aggiungi regalo</button>
     </div>
   </header>
@@ -215,12 +176,8 @@
       <table>
         <thead>
           <tr>
-            <th>Persona</th>
-            <th>Budget max</th>
-            <th>Speso</th>
-            <th>Manca / Superato</th>
-            <th>Stato</th>
-            <th></th>
+            <th>Persona</th><th>Budget max</th><th>Speso</th>
+            <th>Manca / Superato</th><th>Stato</th><th></th>
           </tr>
         </thead>
         <tbody id="peopleBody"></tbody>
@@ -260,6 +217,30 @@
   </div>
 </div>
 
+<div class="modal" id="manageModal" onclick="if(event.target===this)closeManage()">
+  <div class="modal-card">
+    <h2>Gestisci persone</h2>
+    <p class="muted">Modifica nomi ed emoji, aggiungi o rimuovi destinatari.</p>
+
+    <div class="manage-list" id="manageList"></div>
+
+    <div class="add-person">
+      <h3>Aggiungi una persona</h3>
+      <div class="add-person-grid">
+        <input class="emoji-input" id="newEmoji" type="text" maxlength="4" placeholder="🎁" aria-label="Emoji">
+        <input id="newName" type="text" maxlength="40" placeholder="Nome" aria-label="Nome persona">
+        <input id="newBudget" type="number" min="0" step="5" value="50" placeholder="Budget" aria-label="Budget">
+      </div>
+      <button class="inline-add" onclick="addPersonDraft()">＋ Aggiungi alla lista</button>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" onclick="closeManage()">Annulla</button>
+      <button type="button" class="btn-primary" onclick="saveManage()">Salva modifiche</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -278,29 +259,18 @@ const defaultPeople = [
 ];
 
 let state = loadState();
+let draftPeople = [];
 
 function loadState(){
   try{
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if(saved && Array.isArray(saved.people) && Array.isArray(saved.gifts)){
-      return saved;
-    }
+    if(saved && Array.isArray(saved.people) && Array.isArray(saved.gifts)) return saved;
   }catch(e){}
   return {people: structuredClone(defaultPeople), gifts: []};
 }
-
-function saveState(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-function euro(value){
-  return new Intl.NumberFormat('it-IT', {style:'currency', currency:'EUR'}).format(value);
-}
-
-function spentBy(personId){
-  return state.gifts.filter(g => g.personId === personId)
-    .reduce((sum, g) => sum + Number(g.amount), 0);
-}
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function euro(value){ return new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(value); }
+function spentBy(id){ return state.gifts.filter(g=>g.personId===id).reduce((s,g)=>s+Number(g.amount),0); }
 
 function render(){
   const tbody = document.getElementById('peopleBody');
@@ -308,52 +278,35 @@ function render(){
 
   state.people.forEach(person => {
     const spent = spentBy(person.id);
-    const budget = Number(person.budget) || 0;
+    const budget = Number(person.budget)||0;
     const diff = budget - spent;
-    const pct = budget > 0 ? Math.min((spent / budget) * 100, 100) : (spent > 0 ? 100 : 0);
+    const pct = budget>0 ? Math.min((spent/budget)*100,100) : (spent>0?100:0);
     const over = spent > budget;
     const exact = spent === budget && budget > 0;
-
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>
-        <div class="person">
-          <div class="avatar">${person.emoji}</div>
-          <span>${person.name}</span>
-        </div>
-      </td>
-      <td>
-        <input class="budget-input" type="number" min="0" step="5"
-          value="${budget}" onchange="updateBudget('${person.id}', this.value)" aria-label="Budget per ${person.name}">
-      </td>
+      <td><div class="person"><div class="avatar">${person.emoji||'🎁'}</div><span>${escapeHtml(person.name)}</span></div></td>
+      <td><input class="budget-input" type="number" min="0" step="5" value="${budget}"
+        onchange="updateBudget('${person.id}', this.value)" aria-label="Budget per ${escapeHtml(person.name)}"></td>
       <td><span class="money">${euro(spent)}</span></td>
-      <td>
-        <span class="remaining ${over ? 'over' : exact ? 'zero' : 'ok'}">
-          ${over ? '− ' + euro(Math.abs(diff)) : euro(diff)}
-        </span>
-      </td>
-      <td>
-        <div class="progress"><span class="${over ? 'over' : ''}" style="width:${pct}%"></span></div>
-      </td>
-      <td>
-        <button class="add-btn" onclick="openGiftModal('${person.id}')" title="Aggiungi regalo per ${person.name}">＋</button>
-      </td>
-    `;
+      <td><span class="remaining ${over?'over':exact?'zero':'ok'}">${over?'− '+euro(Math.abs(diff)):euro(diff)}</span></td>
+      <td><div class="progress"><span class="${over?'over':''}" style="width:${pct}%"></span></div></td>
+      <td><button class="add-btn" onclick="openGiftModal('${person.id}')" title="Aggiungi regalo per ${escapeHtml(person.name)}">＋</button></td>`;
     tbody.appendChild(tr);
   });
 
-  const totalBudget = state.people.reduce((s,p)=>s + (Number(p.budget)||0), 0);
-  const totalSpent = state.gifts.reduce((s,g)=>s + Number(g.amount), 0);
+  const totalBudget = state.people.reduce((s,p)=>s+(Number(p.budget)||0),0);
+  const totalSpent = state.gifts.reduce((s,g)=>s+Number(g.amount),0);
   const left = totalBudget - totalSpent;
 
   document.getElementById('totalBudget').textContent = euro(totalBudget);
   document.getElementById('totalSpent').textContent = euro(totalSpent);
   const leftEl = document.getElementById('totalLeft');
   leftEl.textContent = euro(left);
-  leftEl.className = 'stat-value ' + (left < 0 ? 'red' : 'green');
+  leftEl.className = 'stat-value ' + (left<0?'red':'green');
   document.getElementById('peopleCount').textContent = `${state.people.length} persone`;
-  document.getElementById('giftCount').textContent = `${state.gifts.length} ${state.gifts.length === 1 ? 'regalo acquistato' : 'regali acquistati'}`;
-  document.getElementById('totalLeftHint').textContent = left < 0 ? 'Hai superato il budget totale' : 'Puoi ancora spendere';
+  document.getElementById('giftCount').textContent = `${state.gifts.length} ${state.gifts.length===1?'regalo acquistato':'regali acquistati'}`;
+  document.getElementById('totalLeftHint').textContent = left<0?'Hai superato il budget totale':'Puoi ancora spendere';
 
   renderGifts();
   renderPersonOptions();
@@ -362,41 +315,34 @@ function render(){
 
 function renderGifts(){
   const list = document.getElementById('giftList');
-  if(state.gifts.length === 0){
+  if(state.gifts.length===0){
     list.innerHTML = '<div class="empty">Nessun regalo ancora. Quando compri qualcosa, premi ＋ e segnalo qui.</div>';
     return;
   }
-  list.innerHTML = state.gifts.slice().reverse().map(g => {
-    const person = state.people.find(p => p.id === g.personId);
-    return `
-      <div class="gift">
-        <div class="gift-left">
-          <div class="gift-dot"></div>
-          <div>
-            <div class="gift-name">${escapeHtml(g.name)}</div>
-            <div class="gift-person">Per ${person ? escapeHtml(person.name) : 'Sconosciuto'}</div>
-          </div>
-        </div>
-        <div class="gift-right">
-          <span class="gift-price">${euro(g.amount)}</span>
-          <button class="del-btn" onclick="deleteGift('${g.id}')" title="Elimina regalo">✕</button>
-        </div>
-      </div>
-    `;
+  list.innerHTML = state.gifts.slice().reverse().map(g=>{
+    const person = state.people.find(p=>p.id===g.personId);
+    return `<div class="gift">
+      <div class="gift-left"><div class="gift-dot"></div><div>
+        <div class="gift-name">${escapeHtml(g.name)}</div>
+        <div class="gift-person">Per ${person?escapeHtml(person.name):'Sconosciuto'}</div>
+      </div></div>
+      <div class="gift-right"><span class="gift-price">${euro(g.amount)}</span>
+        <button class="del-btn" onclick="deleteGift('${g.id}')" title="Elimina regalo">✕</button>
+      </div></div>`;
   }).join('');
 }
 
 function renderPersonOptions(){
   const select = document.getElementById('giftPerson');
   const current = select.value;
-  select.innerHTML = state.people.map(p => `<option value="${p.id}">${p.emoji} ${p.name}</option>`).join('');
-  if(current && state.people.some(p => p.id === current)) select.value = current;
+  select.innerHTML = state.people.map(p=>`<option value="${p.id}">${p.emoji||'🎁'} ${escapeHtml(p.name)}</option>`).join('');
+  if(current && state.people.some(p=>p.id===current)) select.value = current;
 }
 
-function updateBudget(id, value){
-  const person = state.people.find(p => p.id === id);
+function updateBudget(id,value){
+  const person = state.people.find(p=>p.id===id);
   if(!person) return;
-  person.budget = Math.max(0, Number(value) || 0);
+  person.budget = Math.max(0,Number(value)||0);
   render();
 }
 
@@ -405,27 +351,18 @@ function openGiftModal(personId){
   renderPersonOptions();
   if(personId) document.getElementById('giftPerson').value = personId;
   document.getElementById('giftModal').classList.add('open');
-  setTimeout(() => document.getElementById('giftAmount').focus(), 80);
+  setTimeout(()=>document.getElementById('giftAmount').focus(),80);
 }
-
-function closeGiftModal(){
-  document.getElementById('giftModal').classList.remove('open');
-}
+function closeGiftModal(){ document.getElementById('giftModal').classList.remove('open'); }
 
 function addGift(e){
   e.preventDefault();
   const personId = document.getElementById('giftPerson').value;
   const amount = parseFloat(document.getElementById('giftAmount').value);
   const name = document.getElementById('giftName').value.trim();
-  if(!personId || !(amount >= 0) || !name) return;
-
-  state.gifts.push({
-    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-    personId,
-    amount: Math.round(amount * 100) / 100,
-    name,
-    date: new Date().toISOString()
-  });
+  if(!personId || !(amount>=0) || !name) return;
+  state.gifts.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    personId, amount:Math.round(amount*100)/100, name, date:new Date().toISOString()});
   saveState();
   render();
   closeGiftModal();
@@ -433,18 +370,62 @@ function addGift(e){
 }
 
 function deleteGift(id){
-  state.gifts = state.gifts.filter(g => g.id !== id);
+  state.gifts = state.gifts.filter(g=>g.id!==id);
   saveState();
   render();
   showToast('Regalo eliminato');
 }
 
-function resetAll(){
-  if(!confirm('Vuoi davvero ripristinare budget e regali iniziali?')) return;
-  state = {people: structuredClone(defaultPeople), gifts: []};
+function openManage(){
+  draftPeople = structuredClone(state.people);
+  renderManage();
+  document.getElementById('manageModal').classList.add('open');
+  setTimeout(()=>document.getElementById('newName').focus(),80);
+}
+function closeManage(){ document.getElementById('manageModal').classList.remove('open'); }
+
+function renderManage(){
+  const list = document.getElementById('manageList');
+  list.innerHTML = draftPeople.map((p,i)=>`
+    <div class="manage-row">
+      <input class="emoji-input" type="text" maxlength="4" value="${escapeHtml(p.emoji||'🎁')}"
+        oninput="updateDraft(${i},'emoji',this.value)" aria-label="Emoji">
+      <input class="name-input" type="text" maxlength="40" value="${escapeHtml(p.name)}"
+        oninput="updateDraft(${i},'name',this.value)" aria-label="Nome">
+      <button class="del-btn" onclick="removeDraft(${i})" title="Rimuovi persona">✕</button>
+    </div>`).join('') || '<div class="empty">Nessuna persona. Aggiungine una qui sotto.</div>';
+}
+function updateDraft(index,field,value){ draftPeople[index][field]=value; }
+function removeDraft(index){ draftPeople.splice(index,1); renderManage(); }
+
+function addPersonDraft(){
+  const name = document.getElementById('newName').value.trim();
+  const emoji = document.getElementById('newEmoji').value.trim() || '🎁';
+  const budget = Math.max(0,Number(document.getElementById('newBudget').value)||0);
+  if(!name){ showToast('Inserisci un nome'); return; }
+  draftPeople.push({id:'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name, emoji, budget});
+  document.getElementById('newName').value='';
+  document.getElementById('newEmoji').value='';
+  document.getElementById('newBudget').value='50';
+  renderManage();
+  document.getElementById('newName').focus();
+}
+
+function saveManage(){
+  if(draftPeople.length===0){ showToast('Devi avere almeno una persona'); return; }
+  draftPeople.forEach(p=>{ p.name=String(p.name).trim(); p.emoji=String(p.emoji||'').trim()||'🎁'; });
+  if(draftPeople.some(p=>!p.name)){ showToast('Ogni persona deve avere un nome'); return; }
+
+  const removedIds = state.people.filter(p=>!draftPeople.some(d=>d.id===p.id)).map(p=>p.id);
+  const giftsToRemove = state.gifts.filter(g=>removedIds.includes(g.personId)).length;
+  if(giftsToRemove>0 && !confirm(`Alcune persone rimosse hanno ${giftsToRemove} regali associati. Verranno eliminati anche quelli. Continuare?`)) return;
+
+  state.people = structuredClone(draftPeople);
+  state.gifts = state.gifts.filter(g=>state.people.some(p=>p.id===g.personId));
   saveState();
   render();
-  showToast('Dati ripristinati');
+  closeManage();
+  showToast('Persone aggiornate');
 }
 
 function showToast(message){
@@ -452,15 +433,13 @@ function showToast(message){
   t.textContent = message;
   t.classList.add('show');
   clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  window.toastTimer = setTimeout(()=>t.classList.remove('show'),2200);
 }
-
 function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 }
-
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape') closeGiftModal();
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeGiftModal(); closeManage(); }
 });
 
 render();
